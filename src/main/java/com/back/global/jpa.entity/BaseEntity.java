@@ -1,5 +1,6 @@
 package com.back.global.jpa.entity;
 
+import com.back.global.globalConfig.GlobalConfig;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 
@@ -17,5 +18,9 @@ public abstract class BaseEntity {
 
     public String getModelTypeCode() {
         return this.getClass().getSimpleName();
+    }
+
+    public void publish() {
+        GlobalConfig.getEventPublisher().publish(this);
     }
 }
