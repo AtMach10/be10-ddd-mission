@@ -15,6 +15,7 @@ public class MemberFacade {
     private final MemberRepository memberRepository;
     private final MemberJoinUseCase memberJoinUseCase;
 
+    //Facase, UseCase 분리
     @Transactional
     public Member join(String username, String password, String nickname) {
         return memberJoinUseCase.join(username, password, nickname);
