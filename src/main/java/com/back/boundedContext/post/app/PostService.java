@@ -1,9 +1,9 @@
-package com.back.boundedContext.post.service;
+package com.back.boundedContext.post.app;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
-import com.back.boundedContext.post.entity.Post;
-import com.back.boundedContext.post.repository.PostRepository;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.app.facade.MemberFacade;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
@@ -17,18 +17,16 @@ import java.util.Optional;
 public class PostService {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
-    private final MemberService memberService;
+    private final MemberFacade memberFacade;
 
     public long count() {
         return postRepository.count();
     }
 
+
     public Post write(Member author, String title, String content) {
         //글 작성
-        Post post = new Post(author, title, content);
-
-        // DB에 게시글 저장
-        post = postRepository.save(post);
+        Post post = postRepository.save(new Post(author, title, content));
 
         //이벤트 발행 (퍼블리셔에게 알림)
         eventPublisher.publish(
