@@ -1,6 +1,6 @@
 package com.back.boundedContext.post.domain;
 
-import com.back.global.jpa.entity.BaseIdAndTime;
+import com.back.global.jpa.entity.BaseIdAndTimeManual;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -11,10 +11,10 @@ import lombok.NoArgsConstructor;
 @Table(name = "POST_MEMBER")
 @NoArgsConstructor
 @Getter
-public class PostMember extends BaseIdAndTime {
+public class PostMember extends BaseIdAndTimeManual {
     @Column(unique = true)
     private String username;
     private String password;
     private String nickname;
     private int activityScore;
-}
+} // Member 엔터티의 복사본
