@@ -1,7 +1,7 @@
 package com.back.boundedContext.post.in;
 
 import com.back.boundedContext.post.app.facade.PostFacade;
-import com.back.shared.post.event.MemberJoinedEvent;
+import com.back.shared.post.event.member.MemberJoinedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;

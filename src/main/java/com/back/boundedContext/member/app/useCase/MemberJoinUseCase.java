@@ -5,8 +5,8 @@ import com.back.boundedContext.member.out.MemberRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.exception.DomainException;
 import com.back.global.rsData.RsData;
-import com.back.shared.post.dto.MemberDto;
-import com.back.shared.post.event.MemberJoinedEvent;
+import com.back.shared.member.dto.MemberDto;
+import com.back.shared.post.event.member.MemberJoinedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
