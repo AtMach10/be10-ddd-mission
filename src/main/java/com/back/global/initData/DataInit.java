@@ -5,6 +5,7 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.post.app.facade.PostFacade;
+import com.back.global.rsData.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -57,6 +58,9 @@ public class DataInit {
         Member user1Member = memberFacade.findByUsername("user1").get();
         Member user2Member = memberFacade.findByUsername("user2").get();
         Member user3Member = memberFacade.findByUsername("user3").get();
+
+        RsData<Post> rs = postFacade.write(user1Member, "안녕하세요", "반갑습니다. 저는 user1 입니다.");
+        log.debug(rs.getMsg());
 
         Post post1 = postFacade.write(user1Member, "제목1", "내용1").getData();
         Post post2 = postFacade.write(user1Member, "제목2", "내용2").getData();
