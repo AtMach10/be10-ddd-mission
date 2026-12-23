@@ -1,5 +1,6 @@
 package com.back.boundedContext.post.app.useCase;
 
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
+    private final MemberFacade memberFacade;
 
     public RsData<Post> write(Member author, String title, String content) {
         //글 작성
@@ -26,10 +28,12 @@ public class PostWriteUseCase {
                         new PostDto(post)
                 )
         );
+        String randomSecureTip = memberFacade.getRandomSecureTip();
 
         return new RsData<>(
                 "200-1",
-                "게시물이 작성되었습니다.",
+                "%d번 글이 작성되었습니다. 보안 팁 : 비밀번호의 유효기간은 %s일 입니다."
+                        .formatted(post.getId(), randomSecureTip),
                 post
         );
     }
