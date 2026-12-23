@@ -23,4 +23,8 @@ public abstract class BaseEntity {
     public void publish() {
         GlobalConfig.getEventPublisher().publish(this);
     }
+
+    public void publish(Object event) {
+        GlobalConfig.getEventPublisher().publish(event);
+    }
 }
