@@ -1,6 +1,6 @@
 package com.back.boundedContext.cash.in;
 
-import com.back.boundedContext.cash.app.CashFacade;
+import com.back.boundedContext.cash.app.facade.CashFacade;
 import com.back.boundedContext.cash.domain.CashLog;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
