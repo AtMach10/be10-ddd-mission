@@ -3,7 +3,7 @@ package com.back.boundedContext.post.domain;
 import com.back.global.globalConfig.GlobalConfig;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.post.dto.PostCommentDto;
-import com.back.shared.post.event.post.PostCommentCreatedEvent;
+import com.back.shared.post.event.PostCommentCreatedEvent;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
