@@ -25,7 +25,7 @@ public class PostWriteUseCase {
         //이벤트 발행
         eventPublisher.publish(
                 new PostCreatedEvent(
-                        new PostDto(post)
+                        post.toDto()
                 )
         );
         String randomSecureTip = memberApiClient.getRandomSecureTip();
