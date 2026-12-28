@@ -26,6 +26,7 @@ import static jakarta.persistence.FetchType.LAZY;
 public class Order extends BaseIdAndTime {
     @ManyToOne(fetch = LAZY)
     private MarketMember buyer;
+    private LocalDateTime cancelDate;
     private LocalDateTime requestPaymentDate; // 결제를 요청한 날짜
     private LocalDateTime paymentDate; // 결제한 날짜
     private long price;
@@ -75,6 +76,14 @@ public class Order extends BaseIdAndTime {
                         pgPaymentAmount
                 )
         );
+    }
+
+    public boolean isCanceled() {
+        return cancelDate != null;
+    }
+
+    public boolean isPaymentInProgress() {
+        return requestPaymentDate != null && paymentDate == null && cancelDate == null;
     }
 
     public void cancelRequestPayment() {
