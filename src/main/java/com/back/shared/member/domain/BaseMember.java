@@ -26,4 +26,8 @@ public abstract class BaseMember extends BaseEntity {
         this.nickname = nickname;
         this.activityScore = activityScore;
     }
+
+    public boolean isSystem() {
+        return "system".equals(username);
+    }
 } // Member의 공통 로직
