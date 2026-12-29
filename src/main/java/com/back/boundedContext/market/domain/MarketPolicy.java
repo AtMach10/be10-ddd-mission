@@ -11,4 +11,12 @@ public class MarketPolicy {
     public void setProductPayoutRate(double rate) {
         PRODUCT_PAYOUT_RATE = rate;
     }
+
+    public static long calculatePayoutFee(long salePrice, double payoutRate) {
+        return salePrice - calculateSalePriceWithoutFee(salePrice, payoutRate); //수수료를 뺀 판매 대금
+    }
+
+    public static long calculateSalePriceWithoutFee(long salePrice, double payoutRate) {
+        return Math.round(salePrice * payoutRate / 100); //수수료
+    }
 }
