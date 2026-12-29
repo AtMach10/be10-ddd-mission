@@ -48,9 +48,9 @@ public class PayoutDataInit {
     }
 
     @Transactional
-    public void collectPayoutItemsMore() {
-        payoutFacade.collectPayoutItemsMore(4);
-        payoutFacade.collectPayoutItemsMore(2);
-        payoutFacade.collectPayoutItemsMore(2);
+    public void collectPayoutItemsMore() { // 정산 처리
+        payoutFacade.collectPayoutItemsMore(4); // 4개 처리 (0 ~ 3)
+        payoutFacade.collectPayoutItemsMore(2); // 2개 처리 (4 ~ 5)
+        payoutFacade.collectPayoutItemsMore(2); // 2개 처리 (6 ~ 7)
     }
 }
